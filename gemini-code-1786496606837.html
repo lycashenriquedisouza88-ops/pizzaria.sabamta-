@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Sabamta | Alta Gastronomia em Osasco</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            goldHover: '#B8962E',
+                            darkBg: '#050505',
+                            cardBg: '#0A0A0A',
+                            cardBorder: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        .backdrop-blur-custom {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        
+        /* Continuous marquee animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: 200%;
+            animation: marquee 25s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-brand-darkBg text-neutral-100 font-sans antialiased selection:bg-brand-gold selection:text-black overflow-x-hidden">
+
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/5 backdrop-blur-custom bg-black/40">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-serif text-2xl font-bold tracking-wider text-white hover:text-brand-gold transition-colors">
+                SABAMTA <span class="text-brand-gold text-xs block font-sans tracking-widest uppercase font-light">Osasco • SP</span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-10 text-sm font-medium tracking-wider uppercase text-neutral-300">
+                <a href="#experiencia" class="hover:text-brand-gold transition-colors">A Experiência</a>
+                <a href="#diferenciais" class="hover:text-brand-gold transition-colors">Diferenciais</a>
+                <a href="#depoimentos" class="hover:text-brand-gold transition-colors">Avaliações</a>
+                <a href="#contato" class="hover:text-brand-gold transition-colors">Localização</a>
+            </nav>
+
+            <a href="https://wa.me/5511992132328" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-xs uppercase tracking-widest font-semibold text-black bg-brand-gold hover:bg-brand-goldHover transition-all duration-300 rounded-none shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                Pedir On-line
+            </a>
+        </div>
+    </header>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=2000&q=80" alt="Pizza Artesanal Sabamta" class="w-full h-full object-cover object-center filter brightness-[0.35] scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-darkBg via-brand-darkBg/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-darkBg/80 via-transparent to-brand-darkBg/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center py-20">
+            <div class="hero-anim inline-block mb-6 border border-brand-gold/40 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md">
+                <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase flex items-center gap-2">
+                    <i class="fa-solid font-star text-brand-gold"></i> Avaliação 4.5 estrelas no Google
+                </span>
+            </div>
+
+            <h1 class="hero-anim font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight text-white leading-[1.1] mb-8">
+                A Arte Suprema da <br><span class="italic font-light text-brand-gold">Pizza em Osasco</span>
+            </h1>
+
+            <p class="hero-anim max-w-2xl mx-auto text-neutral-300 text-lg sm:text-xl font-light leading-relaxed mb-10">
+                Uma fusão exclusiva de ingredientes nobres, fornos de alta performance e massas de fermentação perfeita. Sabor incomparável do primeiro ao último pedaço.
+            </p>
+
+            <div class="hero-anim flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://wa.me/5511992132328" target="_blank" rel="noopener noreferrer" class="relative group px-8 py-4 bg-brand-gold text-black font-bold text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto overflow-hidden">
+                    <span class="relative z-10 flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Fazer Pedido Exclusivo
+                    </span>
+                    <div class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </a>
+                <a href="#diferenciais" class="px-8 py-4 bg-transparent border border-white/20 hover:border-brand-gold text-white hover:text-brand-gold text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto backdrop-blur-sm">
+                    Descobrir O Segredo
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-neutral-500">
+            <span class="text-[10px] uppercase tracking-widest">Scroll</span>
+            <div class="w-[1px] h-8 bg-gradient-to-b from-brand-gold to-transparent animate-pulse"></div>
+        </div>
+    </section>
+
+    <section class="border-y border-white/10 bg-black/60 py-8 overflow-hidden backdrop-blur-sm">
+        <div class="flex animate-marquee whitespace-nowrap">
+            <div class="flex items-center space-x-16 mx-8 text-neutral-400 font-serif text-lg tracking-wider uppercase">
+                <span class="flex items-center gap-3"><i class="fa-solid fa-fire text-brand-gold"></i> Equipamentos de Alta Performance</span>
+                <span class="text-brand-gold">•</span>
+                <span class="flex items-center gap-3"><i class="fa-solid fa-award text-brand-gold"></i> Ingredientes Selecionados</span>
+                <span class="text-brand-gold">•</span>
+                <span class="flex items-center gap-3"><i class="fa-solid fa-truck-fast text-brand-gold"></i> Entrega Impecável sem Contato</span>
+                <span class="text-brand-gold">•</span>
+                <span class="flex items-center gap-3"><i class="fa-solid fa-utensils text-brand-gold"></i> Cardápio Exclusivo e Variado</span>
+                <span class="text-brand-gold">•</span>
+            </div>
+            <div class="flex items-center space-x-16 mx-8 text-neutral-400 font-serif text-lg tracking-wider uppercase">
+                <span class="flex items-center gap-3"><i class="fa-solid fa-fire text-brand-gold"></i> Equipamentos de Alta Performance</span>
+                <span class="text-brand-gold">•</span>
+                <span class="flex items-center gap-3"><i class="fa-solid fa-award text-brand-gold"></i> Ingredientes Selecionados</span>
+                <span class="text-brand-gold">•</span>
+                <span class="flex items-center gap-3"><i class="fa-solid fa-truck-fast text-brand-gold"></i> Entrega Impecável sem Contato</span>
+                <span class="text-brand-gold">•</span>
+                <span class="flex items-center gap-3"><i class="fa-solid fa-utensils text-brand-gold"></i> Cardápio Exclusivo e Variado</span>
+                <span class="text-brand-gold">•</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="py-32 px-6 max-w-7xl mx-auto scroll-reveal">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+            <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3 block">Excelência em Cada Detalhe</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal">
+                Por Que A Sabamta É Única
+            </h2>
+            <div class="w-16 h-[1px] bg-brand-gold mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-brand-cardBg border border-brand-cardBorder p-8 md:p-12 relative overflow-hidden group hover:border-brand-gold/50 transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1200&q=80" alt="Forno Industrial de Alta Performance" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                
+                <div class="relative z-20 h-full flex flex-col justify-end min-h-[320px]">
+                    <span class="text-brand-gold text-xs uppercase tracking-widest font-semibold mb-2">Tecnologia & Tradição</span>
+                    <h3 class="font-serif text-2xl md:text-4xl text-white mb-4">Equipamentos 100% Alta Performance</h3>
+                    <p class="text-neutral-300 text-sm md:text-base max-w-lg font-light leading-relaxed">
+                        Nossos fornos de última geração garantem o assamento perfeitamente uniforme, selando os sabores e proporcionando a crocância exata sem queimar a massa.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-brand-cardBg border border-brand-cardBorder p-8 flex flex-col justify-between group hover:border-brand-gold/50 transition-all duration-500">
+                <div>
+                    <div class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-6 group-hover:bg-brand-gold group-hover:text-black transition-colors duration-300">
+                        <i class="fa-solid fa-utensils text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-3">Cardápio Diversificado</h3>
+                    <p class="text-neutral-400 text-sm font-light leading-relaxed">
+                        Das criações clássicas às pizzas exclusivas e gigantes, elaboradas para satisfazer desde reuniões de família até grandes celebrações.
+                    </p>
+                </div>
+                <span class="text-xs text-brand-gold tracking-widest uppercase mt-8 block font-semibold">Variedade Incomparável</span>
+            </div>
+
+            <div class="bg-brand-cardBg border border-brand-cardBorder p-8 flex flex-col justify-between group hover:border-brand-gold/50 transition-all duration-500">
+                <div>
+                    <div class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-6 group-hover:bg-brand-gold group-hover:text-black transition-colors duration-300">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-3">Entrega Intacta & Cuidadosa</h3>
+                    <p class="text-neutral-400 text-sm font-light leading-relaxed">
+                        Logística própria com transporte acondicionado para garantir que sua pizza chegue impecável, aquecida e pronta para servir.
+                    </p>
+                </div>
+                <span class="text-xs text-brand-gold tracking-widest uppercase mt-8 block font-semibold">Respeito Pelo Cliente</span>
+            </div>
+
+            <div class="md:col-span-2 bg-brand-cardBg border border-brand-cardBorder p-8 md:p-12 relative overflow-hidden group hover:border-brand-gold/50 transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80" alt="Ingredientes Selecionados Sabamta" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                
+                <div class="relative z-20 h-full flex flex-col justify-end min-h-[320px]">
+                    <span class="text-brand-gold text-xs uppercase tracking-widest font-semibold mb-2">Ingredientes Premium</span>
+                    <h3 class="font-serif text-2xl md:text-4xl text-white mb-4">Recheios Generosos & Selecionados</h3>
+                    <p class="text-neutral-300 text-sm md:text-base max-w-lg font-light leading-relaxed">
+                        Insumos de altíssima qualidade, queijos nobres e molhos preparados diariamente com tomates frescos para entregar uma experiência gastronômica memorável.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="py-24 bg-black border-y border-white/5 scroll-reveal">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <div>
+                    <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase block mb-3">Gastronomia em Osasco</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-white leading-tight">
+                        Feita para Apaixonar o Seu Paladar
+                    </h2>
+                </div>
+                <p class="text-neutral-300 text-base leading-relaxed font-light">
+                    Na <strong class="text-white font-medium">Pizzaria Sabamta</strong>, transformar farinha, água e paixão em momentos especiais é a nossa missão diária. Atendendo de grupos de amigos a grandes famílias, refinamos o processo artesanal com o rigor técnico dos melhores equipamentos.
+                </p>
+                
+                <div class="space-y-4 pt-2">
+                    <div class="flex items-start gap-4">
+                        <div class="text-brand-gold mt-1"><i class="fa-solid fa-check-double"></i></div>
+                        <div>
+                            <h4 class="text-white text-sm font-semibold tracking-wide">Pizzas Tamanho Gigante (Opções Fartas)</h4>
+                            <p class="text-neutral-400 text-xs font-light mt-0.5">A medida perfeita para compartilhar com até 15 pessoas com custo-benefício insuperável.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-brand-gold mt-1"><i class="fa-solid fa-check-double"></i></div>
+                        <div>
+                            <h4 class="text-white text-sm font-semibold tracking-wide">Atendimento Dedicado ao Cliente</h4>
+                            <p class="text-neutral-400 text-xs font-light mt-0.5">Compromisso contínuo com a sua satisfação, do pedido à entrega.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <a href="https://wa.me/5511992132328" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 bg-brand-gold text-black font-semibold text-xs tracking-widest uppercase hover:bg-brand-goldHover transition-colors">
+                        Conhecer o Cardápio Completo <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="aspect-square relative z-10 border border-brand-gold/30 p-2">
+                    <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=1000&q=80" alt="Preparo de Pizza Artesanal" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-2/3 h-2/3 bg-brand-gold/10 border border-brand-gold/20 -z-0"></div>
+                <div class="absolute -top-6 -left-6 w-24 h-24 border-t-2 border-l-2 border-brand-gold/40"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="py-32 px-6 max-w-7xl mx-auto scroll-reveal">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+            <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3 block">Depoimentos Reais</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal">
+                O Que Dizem Nossos Clientes
+            </h2>
+            <div class="w-16 h-[1px] bg-brand-gold mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-brand-cardBg border border-brand-cardBorder p-8 relative flex flex-col justify-between">
+                <div>
+                    <div class="flex text-brand-gold gap-1 text-xs mb-6">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-neutral-300 text-sm font-light leading-relaxed italic mb-8">
+                        "As pizzas são simplesmente deliciosas... a massa, recheios, sabor, não tenho o que reclamar. Pedi para um grupo de 15 pessoas e foi a medida certa. Todos gostaram muito!"
+                    </p>
+                </div>
+                <div class="border-t border-white/5 pt-4 flex items-center justify-between">
+                    <div>
+                        <h4 class="text-white text-sm font-semibold">Lena Brandão</h4>
+                        <span class="text-neutral-500 text-xs">Local Guide Google</span>
+                    </div>
+                    <i class="fa-brands fa-google text-neutral-600"></i>
+                </div>
+            </div>
+
+            <div class="bg-brand-cardBg border border-brand-cardBorder p-8 relative flex flex-col justify-between border-brand-gold/30">
+                <div>
+                    <div class="flex text-brand-gold gap-1 text-xs mb-6">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-neutral-300 text-sm font-light leading-relaxed italic mb-8">
+                        "Amei a pizza! Muito recheada, ingredientes de qualidade e cuidado extremo na entrega. Chegou intacta e bem acondicionada. Parabéns pelo capricho!"
+                    </p>
+                </div>
+                <div class="border-t border-white/5 pt-4 flex items-center justify-between">
+                    <div>
+                        <h4 class="text-white text-sm font-semibold">Caio Gabriel</h4>
+                        <span class="text-neutral-500 text-xs">Cliente Fiel</span>
+                    </div>
+                    <i class="fa-brands fa-google text-neutral-600"></i>
+                </div>
+            </div>
+
+            <div class="bg-brand-cardBg border border-brand-cardBorder p-8 relative flex flex-col justify-between">
+                <div>
+                    <div class="flex text-brand-gold gap-1 text-xs mb-6">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-neutral-300 text-sm font-light leading-relaxed italic mb-8">
+                        "Top, ótimo atendimento e produtos de qualidade. Além do atendimento no primeiro contato, a entrega é rápida, sabores incríveis e chega quentinha!"
+                    </p>
+                </div>
+                <div class="border-t border-white/5 pt-4 flex items-center justify-between">
+                    <div>
+                        <h4 class="text-white text-sm font-semibold">Avaliação Google</h4>
+                        <span class="text-neutral-500 text-xs">Cliente Verificado</span>
+                    </div>
+                    <i class="fa-brands fa-google text-neutral-600"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="py-24 bg-brand-cardBg border-t border-white/5 scroll-reveal">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="space-y-6">
+                <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase block">Visite-nos ou Peça em Casa</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-white">Pizzaria Sabamta</h2>
+                
+                <div class="space-y-4 text-neutral-300 text-sm font-light pt-4">
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-location-dot text-brand-gold text-lg w-5"></i>
+                        R. Pernambucana, 82 - Conceição, Osasco - SP, 06140-040
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-brand-gold text-lg w-5"></i>
+                        (11) 99213-2328
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-clock text-brand-gold text-lg w-5"></i>
+                        Abre de Quarta a Domingo às 18:00
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-motorcycle text-brand-gold text-lg w-5"></i>
+                        Retirada na Porta & Entrega Sem Contato
+                    </p>
+                </div>
+
+                <div class="pt-6">
+                    <a href="https://wa.me/5511992132328" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 bg-brand-gold text-black font-semibold text-xs tracking-widest uppercase hover:bg-brand-goldHover transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Fazer Pedido Via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="border border-white/10 p-8 flex flex-col justify-between bg-black/40 backdrop-blur-md">
+                <div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Atendimento Exclusivo</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light mb-6">
+                        Experimente a melhor pizza da região de Osasco na comodidade da sua casa ou faça sua retirada com rapidez e segurança.
+                    </p>
+                </div>
+                <div class="border-t border-white/10 pt-6">
+                    <span class="text-xs text-neutral-500 uppercase tracking-widest block mb-2">Faixa de Preço</span>
+                    <span class="text-brand-gold font-serif text-xl">R$ 20 – 120 por pessoa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+                <p class="font-serif text-lg text-white font-bold">SABAMTA</p>
+                <p class="text-neutral-500 text-xs mt-1">© 2026 Pizzaria Sabamta. Todos os direitos reservados.</p>
+            </div>
+            
+            <div class="flex space-x-6 text-neutral-400">
+                <a href="https://wa.me/5511992132328" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors text-lg"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" class="hover:text-brand-gold transition-colors text-lg"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-brand-gold transition-colors text-lg"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Entrance Animation
+            gsap.from(".hero-anim", {
+                duration: 1.2,
+                y: 50,
+                opacity: 0,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+
+            // Scroll Reveal Animation for Sections
+            const revealElements = document.querySelectorAll(".scroll-reveal");
+            revealElements.forEach((el) => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    duration: 1.0,
+                    y: 40,
+                    opacity: 0,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
